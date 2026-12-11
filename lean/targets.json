@@ -24,6 +24,30 @@
           "value": "检验论文给出的最优违背线集的几何刻画能否从文中列举的构型推广到任意三量子比特情境线构型。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero label belongs to no line, so extending a point assignment to zero preserves all violations. The empty family and satisfiable families have degree zero and fall outside the contextual hypothesis.",
+        "correspondence": {
+          "conclusion": "For each admissible family, a classical embedding and a minimum-violation assignment exist such that the violated line set is the intersection with the embedding. Taking cardinalities gives the stated degree equality.",
+          "correspondence": "The Lean target uses incidence equivalence to the coordinate quadric model and pairwise orthogonality on lines at each point. It retains the existential witness and exact equality of the two line sets.",
+          "definitions": "Section 2 gives the Pauli labeling, binary symplectic pairing, context signs and Hamming-distance degree. Equations thirteen and fourteen give the hexagon incidence and Section 3.1 gives the all-point planarity condition.",
+          "hypotheses": "The universally quantified family is a subset of the ambient isotropic lines with strictly positive contextuality degree. Binary assignments use the canonical observable labels.",
+          "reviewer": "site-review-FQGdlPjt8Aoz9HKXH0rXvICdL9ls_g3ONaq0ZV8bqAQ",
+          "scope": "The statement concerns arbitrary contextual line subgeometries on three qubits. Section 6 poses a separate four-qubit existence question about a configuration meeting each hyperbolic quadric in a prescribed geometry.",
+          "source_statement": "Section 4.4 generalizes the shared-line description to any contextual subgeometry of the three-qubit symplectic space whose contexts are lines. Its shared lines identify an optimal family of unsatisfied contexts."
+        },
+        "dependencies": "The source interpretation depends on the Pauli model and sign convention of Section 2 and the incidence and embedding definitions of Sections 2 and 3.1. The target imports Mathlib. The fixed upstream refutation is used in the separate solution.",
+        "domains": "Points are the nonzero labels in a six-dimensional binary space. Contexts are three-point isotropic lines. Assignments take binary values and violation counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "efbe4a7ba7892364f1425ad4941ab5ab8504446cc9d898e08992eaaa73cfbe20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a86bb7213b155983fc95056fcca81e79b3ec75cfed9a42da806fb69b3d251291"
+        },
+        "nonvacuity": "Section 4 gives contextual examples including the full ambient line set. The fixed refutation also certifies positivity for the family of all isotropic lines contained in the perpendicular hyperplane of the Pauli observable with two identity factors followed by Z.",
+        "preparer": "site-publication-eb671d5af06e8f60767c978ce550342219267b9a",
+        "reviewer": "site-review-FQGdlPjt8Aoz9HKXH0rXvICdL9ls_g3ONaq0ZV8bqAQ",
+        "source_sha256": "04543bb63305e0449d533f7068fdaae0a31d521d5d1dedc8af23db2121ca3d27",
+        "target_digest": "49972060363a663143b6aeb0d738e6143a30ac88d0387da520b9c998ed14e16e"
+      },
       "source": {
         "authors": [
           "Metod Saniga",
@@ -39,7 +63,7 @@
         "revision": "eb671d5af06e8f60767c978ce550342219267b9a",
         "sha256": "04543bb63305e0449d533f7068fdaae0a31d521d5d1dedc8af23db2121ca3d27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "49972060363a663143b6aeb0d738e6143a30ac88d0387da520b9c998ed14e16e"
     }
   }

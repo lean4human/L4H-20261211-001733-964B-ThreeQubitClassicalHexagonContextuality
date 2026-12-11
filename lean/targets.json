@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001733-964B-ThreeQubitClassicalHexagonContextuality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C$ be any set of lines of the three-qubit symplectic polar space $\\mathcal W(5,2)$ with contextuality degree $d(C)>0$. Must there be a classically embedded split Cayley hexagon $H$ of order two and a binary assignment $f$ to the Pauli observables that attains $d(C)$ such that the lines violated by $f$ in $C$ are exactly the shared lines $C\\cap H$? In particular, this would give $d(C)=|C\\cap H|$.",
+          "title": "Do classical hexagons capture every contextual line subgeometry on three qubits?",
+          "value": "Tests whether the geometric description of an optimal set of violated contexts extends from the paper’s named configurations to every contextual three-qubit line configuration."
+        },
+        "zh": {
+          "statement": "设 $C$ 是三量子比特辛极空间 $\\mathcal W(5,2)$ 的任意线集，且其情境性度 $d(C)>0$。是否总能找到一个经典嵌入的二阶分裂凯莱六边形 $H$ 和一个达到 $d(C)$ 的泡利可观测量二元赋值 $f$，使 $f$ 在 $C$ 中违背的线恰好是公共线集 $C\\cap H$？特别地，这将给出 $d(C)=|C\\cap H|$。",
+          "title": "经典嵌入的六边形能否刻画三量子比特的每个情境线子几何？",
+          "value": "检验论文给出的最优违背线集的几何刻画能否从文中列举的构型推广到任意三量子比特情境线构型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Metod Saniga",
+          "Frédéric Holweck",
+          "Colm Kelleher",
+          "Axel Muller",
+          "Alain Giorgetti",
+          "Henri de Boutray"
+        ],
+        "locator": "Section 4.4, pp. 20–21 of arXiv:2312.07738v3, paragraph beginning “The message from the above-given observations”. See also the definitions in Sections 2 and 3.1.",
+        "path": "README.md",
+        "prior_credit": "Saniga, Holweck, Kelleher, Muller, Giorgetti and de Boutray proposed the universal generalization in Section 4.4. The fixed Trureturing result gives the perp-hyperplane refutation.",
+        "revision": "eb671d5af06e8f60767c978ce550342219267b9a",
+        "sha256": "04543bb63305e0449d533f7068fdaae0a31d521d5d1dedc8af23db2121ca3d27"
+      },
+      "state": "preparing",
+      "target_digest": "49972060363a663143b6aeb0d738e6143a30ac88d0387da520b9c998ed14e16e"
+    }
+  }
 }

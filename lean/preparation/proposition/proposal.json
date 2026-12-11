@@ -1,0 +1,122 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C$ be any set of lines of the three-qubit symplectic polar space $\\mathcal W(5,2)$ with contextuality degree $d(C)>0$.",
+      "id": "contextual-line-families",
+      "lean_fragment": "exact ∀ c : Finset (Finset HexagonPauliPoint),\n    c ⊆ hexagonAmbientLines → 0 < hexagonContextualityDegree c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $V=(\\mathbb F_2^2)^3$. Identify a single-qubit pair $(0,0),(1,0),(0,1),(1,1)$ with $I,X,Z,Y=iXZ$, respectively, and let $P_v$ be the resulting tensor-product observable. The points are the nonzero $v\\in V$.",
+      "id": "binary-labels-and-observables",
+      "lean_fragment": "abbrev HexagonPauliPoint := Fin 3 → ZMod 2 × ZMod 2\n\ndef hexagonPairing (u v : HexagonPauliPoint) : ZMod 2 :=\n  ∑ j, ((u j).1 * (v j).2 + (u j).2 * (v j).1)\n\nnoncomputable def hexagonAmbientPoints : Finset HexagonPauliPoint := by\n  classical\n  exact Finset.univ.filter fun v => v ∈ (⊤ : Submodule (ZMod 2) HexagonPauliPoint) ∧ v ≠ 0\n\nnoncomputable def hexagonAmbientLines : Finset (Finset HexagonPauliPoint) := by\n  classical\n  exact hexagonAmbientPoints.powerset.filter fun l =>\n    l.card = 3 ∧ ∀ u ∈ l, ∀ v ∈ l, u ≠ v → u + v ∈ l ∧ hexagonPairing u v = 0\n\ndef hexagonPauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\ndef hexagonPauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n\n/-- The canonical single-qubit matrices for the binary labels, with Y = iXZ. -/\nnoncomputable def hexagonSingleQubit (q : ZMod 2 × ZMod 2) : Matrix (Fin 2) (Fin 2) ℂ :=\n  if q.1 = 0 then (if q.2 = 0 then 1 else hexagonPauliZ)\n  else (if q.2 = 0 then hexagonPauliX else Complex.I • (hexagonPauliX * hexagonPauliZ))\n\n/-- The tensor product of the three single-qubit matrices. -/\nnoncomputable def hexagonObservable (v : HexagonPauliPoint) :\n    Matrix (Fin 3 → Fin 2) (Fin 3 → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ j, hexagonSingleQubit (v j) (x j) (y j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u=((a_j,b_j))_{j=1}^3$ and $v=((a'_j,b'_j))_{j=1}^3$, let $B(u,v)=\\sum_{j=1}^3(a_jb'_j+b_ja'_j)$. A line is $\\ell=\\{u,v,u+v\\}$ with distinct nonzero $u,v$ and $B(u,v)=0$.",
+      "id": "symplectic-lines",
+      "lean_fragment": "def hexagonPairing (u v : HexagonPauliPoint) : ZMod 2 :=\n  ∑ j, ((u j).1 * (v j).2 + (u j).2 * (v j).1)\n\nnoncomputable def hexagonAmbientPoints : Finset HexagonPauliPoint := by\n  classical\n  exact Finset.univ.filter fun v => v ∈ (⊤ : Submodule (ZMod 2) HexagonPauliPoint) ∧ v ≠ 0\n\nnoncomputable def hexagonAmbientLines : Finset (Finset HexagonPauliPoint) := by\n  classical\n  exact hexagonAmbientPoints.powerset.filter fun l =>\n    l.card = 3 ∧ ∀ u ∈ l, ∀ v ∈ l, u ≠ v → u + v ∈ l ∧ hexagonPairing u v = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s(\\ell)\\in\\mathbb F_2$ be the Pauli sign bit, defined by $\\prod_{q\\in\\ell}P_q=(-1)^{s(\\ell)}I^{\\otimes 3}$.",
+      "id": "pauli-product-sign",
+      "lean_fragment": "noncomputable def hexagonLineSign (l : Finset HexagonPauliPoint) : ZMod 2 := by\n  classical\n  exact if (l.toList.map hexagonObservable).prod = -1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $f:V\\to\\mathbb F_2$, set\n$$\nU_C(f)=\\left\\{\\ell\\in C:\\sum_{q\\in\\ell} f(q)\\ne s(\\ell)\\right\\},\n\\qquad\nd(C)=\\min_{f:V\\to\\mathbb F_2}|U_C(f)|.\n$$\nThe zero label is on no line, so its assigned value does not affect the minimum.",
+      "id": "violations-and-minimum",
+      "lean_fragment": "noncomputable def hexagonViolatedLines (c : Finset (Finset HexagonPauliPoint))\n    (f : HexagonPauliPoint → ZMod 2) : Finset (Finset HexagonPauliPoint) := by\n  classical\n  exact c.filter fun l => (∑ q ∈ l, f q) ≠ hexagonLineSign l\n\nnoncomputable def hexagonContextualityDegree (c : Finset (Finset HexagonPauliPoint)) : ℕ :=\n  sInf (Set.range fun f : HexagonPauliPoint → ZMod 2 => (hexagonViolatedLines c f).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The notation $H$ refers to the line set of an embedded copy of the order-two split Cayley hexagon, with incidence as in equations (13)–(14) of the paper.",
+      "id": "hexagon-incidence",
+      "lean_fragment": "  let QuadricPoint := {x : Fin 7 → ZMod 2 //\n    x ≠ 0 ∧ x 0 * x 3 + x 1 * x 4 + x 2 * x 5 + (x 6)^2 = 0}\n  let hexagonLine (x y : QuadricPoint) : Prop :=\n    let p (i j : Fin 7) := x.val i * y.val j - x.val j * y.val i\n    p 5 1 = p 0 6 ∧ p 0 2 = p 6 1 ∧ p 1 3 = p 2 6 ∧\n      p 2 4 = p 6 3 ∧ p 3 5 = p 4 6 ∧ p 4 0 = p 6 5 ∧\n      p 0 3 + p 1 4 + p 2 5 = 0\n  exact ∀ c : Finset (Finset HexagonPauliPoint),\n    c ⊆ hexagonAmbientLines → 0 < hexagonContextualityDegree c →\n    ∃ h : Finset (Finset HexagonPauliPoint), hexagonClassicalAxioms h ∧\n      (∃ e : QuadricPoint ≃ {q : HexagonPauliPoint // q ∈ hexagonAmbientPoints},\n        ∀ x y z : QuadricPoint, x ≠ y → y ≠ z → z ≠ x →\n          ((z.val = x.val + y.val ∧ hexagonLine x y) ↔\n            ({(e x).val, (e y).val, (e z).val} : Finset HexagonPauliPoint) ∈ h)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a classical embedding, at each point the three incident hexagon lines lie in a common totally isotropic plane, as described in Section 3.1.",
+      "id": "classical-planarity",
+      "lean_fragment": "def hexagonClassicalAxioms (h : Finset (Finset HexagonPauliPoint)) : Prop :=\n  h ⊆ hexagonAmbientLines ∧\n  (∀ q ∈ hexagonAmbientPoints, (h.filter fun l => q ∈ l).card = 3) ∧\n  (∀ a b c : HexagonPauliPoint, ∀ l ∈ h, ∀ m ∈ h, ∀ n ∈ h,\n    a ≠ b → b ≠ c → c ≠ a → l ≠ m → m ≠ n → n ≠ l →\n    a ∈ l → b ∈ l → b ∈ m → c ∈ m → c ∈ n → a ∈ n → False) ∧\n  (∀ z a b : HexagonPauliPoint, ∀ l ∈ h, ∀ m ∈ h,\n    z ∈ l → z ∈ m → a ∈ l → b ∈ m → hexagonPairing a b = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be a classically embedded split Cayley hexagon $H$ of order two and a binary assignment $f$ to the Pauli observables that attains $d(C)$ such that the lines violated by $f$ in $C$ are exactly the shared lines $C\\cap H$? In particular, this would give $d(C)=|C\\cap H|$.",
+      "id": "optimal-assignment-and-exact-intersection",
+      "lean_fragment": "      ∃ f : HexagonPauliPoint → ZMod 2,\n        (hexagonViolatedLines c f).card = hexagonContextualityDegree c ∧\n        hexagonViolatedLines c f = c ∩ h",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb671d5af06e8f60767c978ce550342219267b9a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether every contextual family of three-qubit lines admits one classical hexagon and one optimal binary assignment whose violated lines are exactly the common lines. The fixed counterexample exhibits a contextual family whose degree is smaller than every classical intersection.",
+      "credit": "Metod Saniga, Frédéric Holweck, Colm Kelleher, Axel Muller, Alain Giorgetti and Henri de Boutray proposed the generalization in Section 4.4 of Hexagons govern three-qubit contextuality. The Trureturing blueprint records the later formal refutation in Theorem 1.8.",
+      "motivation": "The authors found that classical hexagons identify a minimum set of violated contexts in several prominent three-qubit geometries. They ask whether one can always read off an optimal set from such an intersection.",
+      "statement": "Let $C$ be any set of lines of the three-qubit symplectic polar space $\\mathcal W(5,2)$ with contextuality degree $d(C)>0$. Must there be a classically embedded split Cayley hexagon $H$ of order two and a binary assignment $f$ to the Pauli observables that attains $d(C)$ such that the lines violated by $f$ in $C$ are exactly the shared lines $C\\cap H$? In particular, this would give $d(C)=|C\\cap H|$.",
+      "title": "Do classical hexagons capture every contextual line subgeometry on three qubits?"
+    },
+    "zh": {
+      "contribution": "形式目标要求对每个情境性线集，存在一个经典嵌入六边形和一个最优二元赋值，使违背线恰为公共线。固定反例给出一个情境性线集，其情境性度小于它与任何经典嵌入六边形的公共线数。",
+      "credit": "原猜想由 Metod Saniga、Frédéric Holweck、Colm Kelleher、Axel Muller、Alain Giorgetti 和 Henri de Boutray 在《Hexagons govern three-qubit contextuality》第 4.4 节提出。后续形式反证见 Trureturing 蓝图定理 1.8。",
+      "motivation": "论文在几类典型三量子比特几何中，能由经典六边形的公共线找出一组最少的违背情境。作者进而问，这种刻画能否推广到任意由线组成的情境性子几何。",
+      "statement": "设 $C$ 是三量子比特辛极空间 $\\mathcal W(5,2)$ 的任意线集，且其情境性度 $d(C)>0$。是否总能找到一个经典嵌入的二阶分裂凯莱六边形 $H$ 和一个达到 $d(C)$ 的泡利可观测量二元赋值 $f$，使 $f$ 在 $C$ 中违背的线恰好是公共线集 $C\\cap H$？特别地，这将给出 $d(C)=|C\\cap H|$。",
+      "title": "经典嵌入的六边形能否刻画三量子比特的每个情境线子几何？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001733-964B-ThreeQubitClassicalHexagonContextuality",
+  "review_scope": {
+    "boundary_cases": "The zero label belongs to no line, so extending a point assignment to zero preserves all violations. The empty family and satisfiable families have degree zero and fall outside the contextual hypothesis.",
+    "correspondence": {
+      "conclusion": "For each admissible family, a classical embedding and a minimum-violation assignment exist such that the violated line set is the intersection with the embedding. Taking cardinalities gives the stated degree equality.",
+      "correspondence": "The Lean target uses incidence equivalence to the coordinate quadric model and pairwise orthogonality on lines at each point. It retains the existential witness and exact equality of the two line sets.",
+      "definitions": "Section 2 gives the Pauli labeling, binary symplectic pairing, context signs and Hamming-distance degree. Equations thirteen and fourteen give the hexagon incidence and Section 3.1 gives the all-point planarity condition.",
+      "hypotheses": "The universally quantified family is a subset of the ambient isotropic lines with strictly positive contextuality degree. Binary assignments use the canonical observable labels.",
+      "reviewer": "site-review-FQGdlPjt8Aoz9HKXH0rXvICdL9ls_g3ONaq0ZV8bqAQ",
+      "scope": "The statement concerns arbitrary contextual line subgeometries on three qubits. Section 6 poses a separate four-qubit existence question about a configuration meeting each hyperbolic quadric in a prescribed geometry.",
+      "source_statement": "Section 4.4 generalizes the shared-line description to any contextual subgeometry of the three-qubit symplectic space whose contexts are lines. Its shared lines identify an optimal family of unsatisfied contexts."
+    },
+    "dependencies": "The source interpretation depends on the Pauli model and sign convention of Section 2 and the incidence and embedding definitions of Sections 2 and 3.1. The target imports Mathlib. The fixed upstream refutation is used in the separate solution.",
+    "domains": "Points are the nonzero labels in a six-dimensional binary space. Contexts are three-point isotropic lines. Assignments take binary values and violation counts are natural numbers.",
+    "nonvacuity": "Section 4 gives contextual examples including the full ambient line set. The fixed refutation also certifies positivity for the family of all isotropic lines contained in the perpendicular hyperplane of the Pauli observable with two identity factors followed by Z.",
+    "preparer": "site-publication-eb671d5af06e8f60767c978ce550342219267b9a",
+    "reviewer": "site-review-FQGdlPjt8Aoz9HKXH0rXvICdL9ls_g3ONaq0ZV8bqAQ",
+    "source_sha256": "04543bb63305e0449d533f7068fdaae0a31d521d5d1dedc8af23db2121ca3d27",
+    "target_digest": "49972060363a663143b6aeb0d738e6143a30ac88d0387da520b9c998ed14e16e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Metod Saniga",
+      "Frédéric Holweck",
+      "Colm Kelleher",
+      "Axel Muller",
+      "Alain Giorgetti",
+      "Henri de Boutray"
+    ],
+    "locator": "Section 4.4, pp. 20–21 of arXiv:2312.07738v3, paragraph beginning “The message from the above-given observations”. See also the definitions in Sections 2 and 3.1.",
+    "path": "README.md",
+    "prior_credit": "Saniga, Holweck, Kelleher, Muller, Giorgetti and de Boutray proposed the universal generalization in Section 4.4. The fixed Trureturing result gives the perp-hyperplane refutation.",
+    "revision": "eb671d5af06e8f60767c978ce550342219267b9a",
+    "sha256": "04543bb63305e0449d533f7068fdaae0a31d521d5d1dedc8af23db2121ca3d27"
+  },
+  "source_digest": "04543bb63305e0449d533f7068fdaae0a31d521d5d1dedc8af23db2121ca3d27",
+  "sources": {
+    "README.md": {
+      "sha256": "04543bb63305e0449d533f7068fdaae0a31d521d5d1dedc8af23db2121ca3d27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev HexagonPauliPoint := Fin 3 → ZMod 2 × ZMod 2\n\ndef hexagonPairing (u v : HexagonPauliPoint) : ZMod 2 :=\n  ∑ j, ((u j).1 * (v j).2 + (u j).2 * (v j).1)\n\nnoncomputable def hexagonAmbientPoints : Finset HexagonPauliPoint := by\n  classical\n  exact Finset.univ.filter fun v => v ∈ (⊤ : Submodule (ZMod 2) HexagonPauliPoint) ∧ v ≠ 0\n\nnoncomputable def hexagonAmbientLines : Finset (Finset HexagonPauliPoint) := by\n  classical\n  exact hexagonAmbientPoints.powerset.filter fun l =>\n    l.card = 3 ∧ ∀ u ∈ l, ∀ v ∈ l, u ≠ v → u + v ∈ l ∧ hexagonPairing u v = 0\n\ndef hexagonPauliX : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\ndef hexagonPauliZ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n\n/-- The canonical single-qubit matrices for the binary labels, with Y = iXZ. -/\nnoncomputable def hexagonSingleQubit (q : ZMod 2 × ZMod 2) : Matrix (Fin 2) (Fin 2) ℂ :=\n  if q.1 = 0 then (if q.2 = 0 then 1 else hexagonPauliZ)\n  else (if q.2 = 0 then hexagonPauliX else Complex.I • (hexagonPauliX * hexagonPauliZ))\n\n/-- The tensor product of the three single-qubit matrices. -/\nnoncomputable def hexagonObservable (v : HexagonPauliPoint) :\n    Matrix (Fin 3 → Fin 2) (Fin 3 → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ j, hexagonSingleQubit (v j) (x j) (y j)\n\n/-- The sign bit of the Pauli product. On an isotropic line its factors commute. -/\nnoncomputable def hexagonLineSign (l : Finset HexagonPauliPoint) : ZMod 2 := by\n  classical\n  exact if (l.toList.map hexagonObservable).prod = -1 then 1 else 0\n\nnoncomputable def hexagonViolatedLines (c : Finset (Finset HexagonPauliPoint))\n    (f : HexagonPauliPoint → ZMod 2) : Finset (Finset HexagonPauliPoint) := by\n  classical\n  exact c.filter fun l => (∑ q ∈ l, f q) ≠ hexagonLineSign l\n\nnoncomputable def hexagonContextualityDegree (c : Finset (Finset HexagonPauliPoint)) : ℕ :=\n  sInf (Set.range fun f : HexagonPauliPoint → ZMod 2 => (hexagonViolatedLines c f).card)\n\n/-- The ambient line condition, degree three, absence of triangles, and planarity. -/\ndef hexagonClassicalAxioms (h : Finset (Finset HexagonPauliPoint)) : Prop :=\n  h ⊆ hexagonAmbientLines ∧\n  (∀ q ∈ hexagonAmbientPoints, (h.filter fun l => q ∈ l).card = 3) ∧\n  (∀ a b c : HexagonPauliPoint, ∀ l ∈ h, ∀ m ∈ h, ∀ n ∈ h,\n    a ≠ b → b ≠ c → c ≠ a → l ≠ m → m ≠ n → n ≠ l →\n    a ∈ l → b ∈ l → b ∈ m → c ∈ m → c ∈ n → a ∈ n → False) ∧\n  (∀ z a b : HexagonPauliPoint, ∀ l ∈ h, ∀ m ∈ h,\n    z ∈ l → z ∈ m → a ∈ l → b ∈ m → hexagonPairing a b = 0)\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let QuadricPoint := {x : Fin 7 → ZMod 2 //\n    x ≠ 0 ∧ x 0 * x 3 + x 1 * x 4 + x 2 * x 5 + (x 6)^2 = 0}\n  let hexagonLine (x y : QuadricPoint) : Prop :=\n    let p (i j : Fin 7) := x.val i * y.val j - x.val j * y.val i\n    p 5 1 = p 0 6 ∧ p 0 2 = p 6 1 ∧ p 1 3 = p 2 6 ∧\n      p 2 4 = p 6 3 ∧ p 3 5 = p 4 6 ∧ p 4 0 = p 6 5 ∧\n      p 0 3 + p 1 4 + p 2 5 = 0\n  exact ∀ c : Finset (Finset HexagonPauliPoint),\n    c ⊆ hexagonAmbientLines → 0 < hexagonContextualityDegree c →\n    ∃ h : Finset (Finset HexagonPauliPoint), hexagonClassicalAxioms h ∧\n      (∃ e : QuadricPoint ≃ {q : HexagonPauliPoint // q ∈ hexagonAmbientPoints},\n        ∀ x y z : QuadricPoint, x ≠ y → y ≠ z → z ≠ x →\n          ((z.val = x.val + y.val ∧ hexagonLine x y) ↔\n            ({(e x).val, (e y).val, (e z).val} : Finset HexagonPauliPoint) ∈ h)) ∧\n      ∃ f : HexagonPauliPoint → ZMod 2,\n        (hexagonViolatedLines c f).card = hexagonContextualityDegree c ∧\n        hexagonViolatedLines c f = c ∩ h\n",
+    "state": "preparing",
+    "target_digest": "49972060363a663143b6aeb0d738e6143a30ac88d0387da520b9c998ed14e16e"
+  },
+  "target_id": "proposition"
+}

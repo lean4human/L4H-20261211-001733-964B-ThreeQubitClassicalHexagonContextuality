@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty family and any consistently assignable family have zero degree, so the strict inequality excludes them.",
+      "clause": "contextual-line-families",
+      "conclusion": "The existential hexagon and optimal assignment are sought separately for each input family satisfying the two conditions.",
+      "definitions": "An input family is a set of isotropic three-point lines of the rank-three binary symplectic space.",
+      "dependencies": "This quantifier uses the ambient line definition and the minimum over assignments preceding the target.",
+      "hypotheses": "Both ambient line membership and strictly positive degree are required for application of the universal assertion.",
+      "nonvacuity": "The full line family is contextual in Section 4.1. The fixed perpendicular hyperplane is also certified to have positive degree.",
+      "quantifiers": "The outer quantifier ranges over every finite family of lines, and every subset of the finite ambient space is represented.",
+      "scope_and_credit": "Section 4.4 frames the universal generalization after four named families. The six paper authors pose this generalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector gives the three-fold identity tensor and is retained in the label type for convenience.",
+      "clause": "binary-labels-and-observables",
+      "conclusion": "The product of the three matrix entries for the corresponding binary indices gives the tensor-product entry for each observable.",
+      "definitions": "The two coordinates record the X and Z exponents in that order. The Pauli Y matrix is obtained by multiplying the product of X and Z by the imaginary unit.",
+      "dependencies": "Section 2 uses the tensor-product convention from equation two and phase-free labels from equation three. Grouping the X and Z coordinates by qubit preserves that identification.",
+      "hypotheses": "The four canonical single-qubit matrices use the order specified in the manuscript. The ambient point predicate removes the identity label.",
+      "nonvacuity": "The six binary coordinates give sixty-four labels, of which sixty-three are nonzero projective points over the binary field.",
+      "quantifiers": "A label contains one ordered binary pair for each of the three tensor factors, and the matrix entries range over binary basis words.",
+      "scope_and_credit": "The source identifies canonical observables in the original Pauli space. The paired coordinates are a choice of representation for the same labeled geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated point or the zero vector cannot generate a three-point projective line, and the span of an admissible pair contains three distinct nonzero vectors.",
+      "clause": "symplectic-lines",
+      "conclusion": "An isotropic pair of distinct nonzero points generates exactly the required three-point line. The closure condition recovers this description from any accepted triple.",
+      "definitions": "The pairing has the two cross terms in each factor. Binary projective lines consist of two independent vectors and their sum.",
+      "dependencies": "Equation four in Section 2 gives the symplectic form. Bilinearity and alternation turn orthogonality of the generating pair into orthogonality throughout its span.",
+      "hypotheses": "The candidate must have three nonzero points, be closed under the sum of distinct members, and be isotropic for each distinct pair.",
+      "nonvacuity": "For example, nonzero labels supported on different qubits give an orthogonal pair and generate an isotropic line.",
+      "quantifiers": "The pairing sums over all three factors. The ambient line predicate quantifies over every pair of distinct members of a candidate triple.",
+      "scope_and_credit": "The source restricts the conjecture to line contexts of the symplectic space. Planes and larger subspaces have their own context types.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order on the finite line is immaterial because the factors commute. The target uses this sign only for admitted ambient lines.",
+      "clause": "pauli-product-sign",
+      "conclusion": "Comparing the product to minus the identity supplies precisely the binary sign in the manuscript product formula.",
+      "definitions": "The bit is one for minus the identity matrix and zero for plus the identity matrix, as in the source valuation vector.",
+      "dependencies": "The tensor observable definition supplies the factors. Section 2 describes their signs and identifies binary one with the negative sign.",
+      "hypotheses": "Ambient lines give commuting canonical Pauli observables and additive labels with sum zero. These facts force their product to be a real scalar identity.",
+      "nonvacuity": "A line obtained from observables on two different qubits has positive sign. The paper and the fixed counterexample supply actual negative lines.",
+      "quantifiers": "Each ambient line has one sign bit given by the product of the three observables, and this bit is used for each occurrence of the line.",
+      "scope_and_credit": "The sign convention is the valuation convention of Saniga and coauthors in Section 2 and is preserved in the fixed citation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at zero affects no line sum. The empty family has zero violations, and every natural count is bounded below by zero.",
+      "clause": "violations-and-minimum",
+      "conclusion": "Comparing the assignment parities with the context sign vector gives the Hamming distance in equation eighteen after minimization.",
+      "definitions": "The violated set filters the input lines by binary parity mismatch. The contextuality degree is the minimum of the resulting cardinalities.",
+      "dependencies": "The incidence matrix product in Section 2 computes the point sums. The sign bit and ambient line restriction make those comparisons meaningful.",
+      "hypotheses": "Each line has its fixed canonical sign and each assignment gives a single value to every occurrence of a point.",
+      "nonvacuity": "The constant zero assignment belongs to the domain, so the nonempty finite range of natural counts has an attained minimum.",
+      "quantifiers": "For each input line set, assignments range over all binary values on the observable labels. Within a line the sum ranges over its three points.",
+      "scope_and_credit": "The source defines contextuality degree on configurations. The Lean definition recasts it for line families and uses the ambient label space for assignments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no projective scaling ambiguity over the binary field. Distinct endpoints of a line force its third point to be a different nonzero vector.",
+      "clause": "hexagon-incidence",
+      "conclusion": "The equivalence of triple membership in both directions gives a copy of the split Cayley hexagon on the ambient points with exactly the specified lines.",
+      "definitions": "The nonzero quadric points satisfy equation thirteen, and the coordinate line predicate is the complete set of seven Grassmannian equations in equation fourteen.",
+      "dependencies": "The Lean indices run from zero to six. Subtracting one from each paper coordinate index gives all quadric products and all seven line equations in the target.",
+      "hypotheses": "A quadric triple must have the third vector equal to the sum of the first two and satisfy the stated line equations. Target lines also belong to the ambient symplectic geometry.",
+      "nonvacuity": "Section 2 gives sixty-three points and sixty-three lines for the coordinate structure, and the ambient space has sixty-three points.",
+      "quantifiers": "For a witness line family there is a point bijection, and preservation and reflection are checked on every triple of pairwise distinct quadric points.",
+      "scope_and_credit": "Equations thirteen and fourteen appear in the external authors’ Section 2. This incidence equivalence supplies the genuine hexagon required by the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairing a point with itself or taking both lines equal imposes only conditions already implied by alternation and isotropy.",
+      "clause": "classical-planarity",
+      "conclusion": "At any point the three distinct lines contain seven points. Their pairwise orthogonality gives a totally isotropic span, which has vector dimension three in this ambient space.",
+      "definitions": "The incidence properties require three lines at each point and forbid triangles. Pairwise symplectic orthogonality describes the planarity criterion of Section 3.1.",
+      "dependencies": "Section 2 supplies the point degree and absence of triangles from the hexagon incidence. Section 3.1 supplies all-point planarity through mutual commutation.",
+      "hypotheses": "The lines are isotropic ambient lines, and the separate coordinate equivalence ensures the incidence structure is that of the split Cayley hexagon.",
+      "nonvacuity": "Section 3.1 distinguishes a classical copy with all points planar from a skew copy with only fifteen planar points.",
+      "quantifiers": "The point-degree requirement holds at every ambient point, and orthogonality is required for every pair of points on lines through a common point.",
+      "scope_and_credit": "The original authors use the classical embedding in the conjecture. The fixed refutation uses these necessary axioms, and the frozen target additionally enforces the incidence equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty intersection cannot equal a positive optimal violation count. Equality of mere counts would leave the identification of the actual violated contexts unspecified.",
+      "clause": "optimal-assignment-and-exact-intersection",
+      "conclusion": "Equality of the line sets for the same optimal assignment gives equality of their cardinalities. The paper couples the degree equality with identification of the shared unsatisfied lines.",
+      "definitions": "The equality uses the filter of violated input lines and the set intersection with the line set of the embedded hexagon.",
+      "dependencies": "The violation filter and degree give the two conditions on the assignment. The fixed refutation excludes the necessary numerical equality by the perpendicular hyperplane bounds.",
+      "hypotheses": "The input degree is positive and the witness is an embedding satisfying both incidence equivalence and planarity. The witness assignment attains the degree.",
+      "nonvacuity": "Section 4 gives examples with nonempty shared sets. The fixed counterexample has positive degree and shows why existence here is a substantive demand.",
+      "quantifiers": "For each contextual line family there exists one classical hexagon and one binary assignment witnessing optimality and exact line-set equality together.",
+      "scope_and_credit": "The exact correspondence reads Section 4.4 together with its explanation of shared unsatisfiable contexts and the conclusion of Section 6. Trureturing supplies the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a86bb7213b155983fc95056fcca81e79b3ec75cfed9a42da806fb69b3d251291",
+  "repository": "lean4human/L4H-20261211-001733-964B-ThreeQubitClassicalHexagonContextuality",
+  "reviewer_operation": "site-review-FQGdlPjt8Aoz9HKXH0rXvICdL9ls_g3ONaq0ZV8bqAQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review anchors the whole Section 4.4 generalization in the manuscript. It accounts for the universal choice of a contextual isotropic line family, the original Pauli labels and signs, the minimum violation count, the abstract hexagon incidence and classical planarity, and the existence of an optimal assignment with the exact shared violation set. The cardinality equality is implicit in the two Lean equalities together. The separate four-qubit question in Section 6 has its own ambient space and configuration.",
+  "source_digest": "04543bb63305e0449d533f7068fdaae0a31d521d5d1dedc8af23db2121ca3d27",
+  "target_id": "proposition"
+}

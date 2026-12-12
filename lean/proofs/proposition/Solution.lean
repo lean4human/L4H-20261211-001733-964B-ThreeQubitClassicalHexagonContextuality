@@ -55,5 +55,5 @@ private theorem target_implies_claim (generalized : wishpool_target_prop) : clai
   · simpa only [classicalAxioms_eq] using hClassical
   · rw [← contextualityDegree_eq, ← hOptimal, hExact]
 
-theorem wishpool_solution : ¬ wishpool_target_prop :=
+theorem wishpool_disproof : ¬ wishpool_target_prop :=
   fun generalized => result (target_implies_claim generalized)
